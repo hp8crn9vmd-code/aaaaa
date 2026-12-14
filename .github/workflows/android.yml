@@ -1,0 +1,61 @@
+name: Android build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Android SDK licenses
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.0.0" > /dev/null || true
+
+      - name: Build debug APK
+        id: build
+        working-directory: android
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew --no-daemon --stacktrace :app:assembleDebug 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      - name: Publish build log to ci-logs branch
+        if: always()
+        env:
+          RESULT: ${{ steps.build.outcome }}
+        run: |
+          set -e
+          log="$RUNNER_TEMP/build.log"
+          [ -f "$log" ] || echo "no log" > "$log"
+          dir=$(mktemp -d)
+          cd "$dir"
+          git init -q
+          git config user.name "ci"
+          git config user.email "ci@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"
+          if git fetch -q --depth 1 origin ci-logs; then git checkout -q -b ci-logs FETCH_HEAD; else git checkout -q --orphan ci-logs; fi
+          { echo "commit ${GITHUB_SHA}"; echo "result ${RESULT}"; grep -E '^e: |error:|FAILURE|What went wrong|BUILD (SUCCESSFUL|FAILED)' "$log" | head -400; echo; echo '--- tail ---'; tail -150 "$log"; } > latest.log
+          cp latest.log "${GITHUB_SHA}.log"
+          git add -A
+          git commit -q -m "log ${GITHUB_SHA} ${RESULT}"
+          git push -q origin ci-logs
+
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: HeadSwap-Desktop-debug
+          path: android/app/build/outputs/apk/debug/*.apk
