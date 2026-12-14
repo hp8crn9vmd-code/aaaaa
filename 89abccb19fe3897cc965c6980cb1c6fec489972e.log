@@ -1,0 +1,155 @@
+commit 89abccb19fe3897cc965c6980cb1c6fec489972e
+result success
+BUILD SUCCESSFUL in 2m 11s
+
+--- tail ---
+
+Here are the highlights of this release:
+ - Java 27 support
+ - Maven mirror settings reuse
+ - Linked problem locations in build output
+
+For more details see https://docs.gradle.org/9.8.0/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/build.gradle.kts:34:39: 'fun srcDir(srcDir: Any): Any' is deprecated. Use `directories` mutable set instead.
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :desktop-panel-sdk:preBuild UP-TO-DATE
+> Task :desktop-panel-sdk:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :desktop-panel-sdk:processDebugNavigationResources
+> Task :desktop-panel-sdk:compileDebugAidl
+> Task :app:processDebugNavigationResources
+> Task :app:compileDebugAidl
+> Task :desktop-panel-sdk:generateDebugResources
+> Task :desktop-panel-sdk:packageDebugResources
+> Task :desktop-panel-sdk:javaPreCompileDebug
+> Task :app:javaPreCompileDebug
+> Task :app:copyLogdiagRules
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :desktop-panel-sdk:generateDebugAssets UP-TO-DATE
+> Task :desktop-panel-sdk:mergeDebugAssets
+> Task :desktop-panel-sdk:parseDebugLocalResources
+> Task :app:parseDebugLocalResources
+> Task :app:mergeDebugAssets
+> Task :desktop-panel-sdk:generateDebugRFile
+> Task :app:generateDebugRFile
+> Task :app:compressDebugAssets
+> Task :app:generateDebugGlobalSynthetics
+> Task :desktop-panel-sdk:compileDebugKotlin NO-SOURCE
+> Task :desktop-panel-sdk:compileDebugJavaWithJavac
+> Task :desktop-panel-sdk:processDebugJavaRes NO-SOURCE
+> Task :desktop-panel-sdk:bundleLibCompileToJarDebug
+> Task :app:checkDebugDuplicateClasses
+> Task :app:desugarDebugFileDependencies
+> Task :app:compileDebugKotlin
+> Task :app:mergeExtDexDebug
+> Task :desktop-panel-sdk:bundleLibRuntimeToDirDebug
+> Task :desktop-panel-sdk:writeDebugAarMetadata
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:mergeLibDexDebug
+> Task :app:compileDebugNavigationResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :desktop-panel-sdk:extractDeepLinksDebug
+> Task :desktop-panel-sdk:processDebugManifest
+> Task :app:mergeDebugResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :desktop-panel-sdk:mapDebugSourceSetPaths
+> Task :app:processDebugManifestForPackage
+> Task :desktop-panel-sdk:compileDebugLibraryResources
+> Task :app:mergeDebugJniLibFolders
+> Task :desktop-panel-sdk:mergeDebugJniLibFolders
+> Task :desktop-panel-sdk:mergeDebugNativeLibs NO-SOURCE
+> Task :desktop-panel-sdk:copyDebugJniLibsProjectOnly
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:processDebugResources
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/MainActivity.kt:115:47 'fun onBackPressed(): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/aa/AaBridge.kt:2349:57 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ByteArray'.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/aa/FeedQueue.kt:25:23 This class is not recommended for use in Kotlin. Use 'kotlin.Any' instead.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/cluster/ClusterMediaSource.kt:153:59 Unnecessary safe call on a non-null receiver of type 'MediaController.PlaybackInfo'.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/component/PanelMediaSource.kt:36:13 Condition is always 'true'.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/desktop/AndroidDesktopActivity.kt:310:16 'fun setDecorFitsSystemWindows(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/desktop/AndroidDesktopActivity.kt:914:139 Unnecessary safe call on a non-null receiver of type 'ActivityInfo'.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/desktop/DesktopKnobFocus.kt:31:17 'when' is exhaustive so 'else' is redundant here.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/desktop/DriveDeckFullscreenActivity.kt:52:16 'fun setDecorFitsSystemWindows(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/desktop/NotificationFullscreenActivity.kt:41:16 'fun setDecorFitsSystemWindows(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/dex/DesktopMusicPlayback.kt:72:36 Unnecessary safe call on a non-null receiver of type 'MediaController.PlaybackInfo'.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/dex/DesktopMusicPlayback.kt:73:36 Unnecessary safe call on a non-null receiver of type 'MediaController.PlaybackInfo'.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/dex/DesktopOnboardingActivity.kt:59:16 'fun setDecorFitsSystemWindows(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/dex/DesktopOnboardingActivity.kt:159:43 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/dex/DesktopRecoveryPolicy.kt:5:24 Non-public primary constructor is exposed via the generated 'copy()' method of the 'data' class.
+
+The generated 'copy()' will change its visibility in future releases.
+
+To suppress the warning do one of the following:
+- Annotate the data class with the '@ConsistentCopyVisibility' annotation.
+- Use the '-Xconsistent-data-class-copy-visibility' compiler flag.
+- Annotate the data class with the '@ExposedCopyVisibility' annotation 
+  (Discouraged, but can be used to keep binary compatibility).
+
+To learn more, see the documentation of the '@ConsistentCopyVisibility' and '@ExposedCopyVisibility' annotations.
+
+This will become an error in language version 2.5. See https://youtrack.jetbrains.com/issue/KT-11914.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/dex/DexAccess.kt:278:55 Cast is redundant.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/dex/DexSetupActivity.kt:520:16 'fun setDecorFitsSystemWindows(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/dex/DexSetupActivity.kt:998:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/dex/DexSetupActivity.kt:2232:62 Unnecessary safe call on a non-null receiver of type 'DexAccessException'.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/dex/DexUserService.kt:1125:21 Expression is unused.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/dex/DexUserService.kt:1127:68 Expression is unused.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/dex/PhonePairingService.kt:294:29 Check for instance is always 'true'.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/dex/PhonePanelWakeWindow.kt:134:94 'static field FLAG_FULLSCREEN: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/dex/RegisteredPlaybackMix.kt:79:20 Java type mismatch: inferred type is 'Any?', but 'Any' was expected.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/dex/VdmHostCore.kt:174:13 Expression is unused.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/dex/VdmHostLink.kt:13:24 This class is not recommended for use in Kotlin. Use 'kotlin.Any' instead.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/diag/LogDiag.kt:230:44 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Long'.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/embed/EmbeddedSessionRegistry.kt:372:85 'static field MODE_BACKGROUND_ACTIVITY_START_ALLOWED: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/link/MultiSocketTransport.kt:108:24 This class is not recommended for use in Kotlin. Use 'kotlin.Any' instead.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/link/bt/CarlifeBtProbe.kt:86:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'BluetoothAdapter'.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/notify/HuNotificationGateway.kt:27:97 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Any'.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/ui/DevScreen.kt:40:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/ui/DevScreen.kt:41:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/ui/DevScreen.kt:42:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/ui/DevScreen.kt:43:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/ui/OnboardingScreen.kt:152:66 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Int'.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/update/ComponentPackages.kt:172:78 'fun get(p0: String!): Any?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/update/ComponentPackages.kt:173:40 'fun get(p0: String!): Any?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/update/ComponentPackages.kt:175:40 'fun get(p0: String!): Any?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/aaaaa/aaaaa/android/app/src/main/java/com/headswap/desk/update/ComponentPermissionsActivity.kt:28:16 'fun setDecorFitsSystemWindows(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+
+> Task :app:compileDebugJavaWithJavac
+> Task :app:processDebugJavaRes
+> Task :app:mergeDebugJavaResource
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+
+[Incubating] Problems report is available at: file:///home/runner/work/aaaaa/aaaaa/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 11s
+56 actionable tasks: 56 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.0/userguide/configuration_cache_enabling.html
