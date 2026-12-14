@@ -22,5 +22,7 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "headswap"
-include(":app", ":desktop-panel-sdk")
+include(":app", ":desktop-panel-sdk", ":carlife", ":carlink")
 project(":desktop-panel-sdk").projectDir = file("../sdk/desktop-panel-v1")
+project(":carlife").projectDir = file("../libs/carlife")
+project(":carlink").projectDir = file("../libs/carlink")

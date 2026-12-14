@@ -96,6 +96,8 @@ androidComponents {
 
 dependencies {
     implementation(project(":desktop-panel-sdk"))
+    implementation(project(":carlife"))
+    implementation(project(":carlink"))
     implementation("androidx.core:core:1.7.0") // FileProvider for verified component APKs
     implementation("androidx.annotation:annotation:1.8.1")
     implementation("dev.rikka.shizuku:api:13.1.5")
